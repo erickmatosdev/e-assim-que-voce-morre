@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ddep2cpl3fyaj"]
+
+[ext_resource type="Script" uid="uid://cr4oobl857s0x" path="res://jogador.gd" id="1_6ba58"]
+[ext_resource type="Shader" uid="uid://k21gfk3nuo4m" path="res://mundo.gdshader" id="1_fw4w5"]
+[ext_resource type="Script" uid="uid://bgmp8frw1eam4" path="res://control.gd" id="2_aou4a"]
+[ext_resource type="Script" uid="uid://b7ehmlr72ac46" path="res://spot_light_3d.gd" id="2_lgngo"]
+[ext_resource type="Script" uid="uid://ddlvh87g0wb65" path="res://zumbi.gd" id="6_5ckkb"]
+[ext_resource type="Script" uid="uid://celhqxonn2llj" path="res://terreno.gd" id="7_2hh7m"]
+[ext_resource type="Script" uid="uid://bcwtwt411cts1" path="res://ciclo.gd" id="7_t8jxu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bhunq"]
+render_priority = 0
+shader = ExtResource("1_fw4w5")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_riqys"]
+albedo_color = Color(0.2107026, 0.69723415, 0, 1)
+
+[node name="mundo" type="Node3D" unique_id=1526929459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6539688)
+
+[node name="ciclo" type="Node3D" parent="." unique_id=1104563153]
+script = ExtResource("7_t8jxu")
+
+[node name="terreno" type="Node3D" parent="." unique_id=2068133128]
+script = ExtResource("7_2hh7m")
+
+[node name="filtro" type="CanvasLayer" parent="." unique_id=1481501269]
+
+[node name="tela" type="ColorRect" parent="filtro" unique_id=457037686]
+material = SubResource("ShaderMaterial_bhunq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="filtro" unique_id=967057293]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_aou4a")
+
+[node name="jogador" type="CharacterBody3D" parent="." unique_id=313609795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.550084, 0)
+script = ExtResource("1_6ba58")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jogador" unique_id=297456196]
+shape = SubResource("CapsuleShape3D_bhunq")
+
+[node name="Camera3D" type="Camera3D" parent="jogador" unique_id=10941234]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="jogador/Camera3D" unique_id=1112713824]
+light_energy = 8.0
+spot_range = 25.0
+spot_angle = 35.0
+script = ExtResource("2_lgngo")
+
+[node name="zumbi" type="CharacterBody3D" parent="." unique_id=406328524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.42309, -4.580246)
+script = ExtResource("6_5ckkb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="zumbi" unique_id=1254808239]
+shape = SubResource("CapsuleShape3D_riqys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="zumbi" unique_id=2021846809]
+mesh = SubResource("CapsuleMesh_bhunq")
+surface_material_override/0 = SubResource("StandardMaterial3D_riqys")

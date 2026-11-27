@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ddep2cpl3fyaj"]
+
+[ext_resource type="Script" uid="uid://cr4oobl857s0x" path="res://jogador.gd" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://b7ehmlr72ac46" path="res://spot_light_3d.gd" id="2_lgngo"]
+[ext_resource type="AudioStream" uid="uid://diuvtw4j1awxe" path="res://lanterna_liga.wav" id="3_otwa2"]
+[ext_resource type="AudioStream" uid="uid://df7bv2dmty3nu" path="res://lanterna_desliga.wav" id="4_aou4a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qr0ht"]
+albedo_color = Color(0.68, 0.3286667, 0, 1)
+
+[sub_resource type="Environment" id="Environment_bhunq"]
+background_mode = 1
+background_color = Color(0, 0.04967297, 0.11646902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.37864718, 0.45067334, 0.56754535, 1)
+ambient_light_energy = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
+
+[node name="mundo" type="Node3D" unique_id=1526929459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6539688)
+
+[node name="chaos" type="CSGBox3D" parent="." unique_id=2122816351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6739407, 7.6113405, -3.2726135)
+use_collision = true
+size = Vector3(50, 0.5, 50)
+material = SubResource("StandardMaterial3D_qr0ht")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2048753976]
+environment = SubResource("Environment_bhunq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1471233725]
+light_energy = 0.2
+
+[node name="jogador" type="CharacterBody3D" parent="." unique_id=313609795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.550084, 0)
+script = ExtResource("1_6ba58")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jogador" unique_id=297456196]
+shape = SubResource("CapsuleShape3D_bhunq")
+
+[node name="Camera3D" type="Camera3D" parent="jogador" unique_id=10941234]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="jogador/Camera3D" unique_id=1112713824]
+light_energy = 8.0
+spot_range = 25.0
+spot_angle = 35.0
+script = ExtResource("2_lgngo")
+
+[node name="somliga" type="AudioStreamPlayer3D" parent="jogador/Camera3D/SpotLight3D" unique_id=1123064467]
+stream = ExtResource("3_otwa2")
+
+[node name="somdesliga" type="AudioStreamPlayer3D" parent="jogador/Camera3D/SpotLight3D" unique_id=683682149]
+stream = ExtResource("4_aou4a")
