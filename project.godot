@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="´jogo1"
+config/name="e assim que vc morreu"
 run/main_scene="uid://ddep2cpl3fyaj"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
